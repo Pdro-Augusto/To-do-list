@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CheckBoxess.MainPage">
+    <Grid RowDefinitions="Auto, Auto, *, Auto"
+          Padding="20"
+          RowSpacing="15">
+
+        <Label Grid.Row="0"
+               Text="To do list"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+        <HorizontalStackLayout Grid.Row="1"
+                               Spacing="10">
+            <Entry x:Name="inNewTask"
+                   Placeholder="Write down a new task"
+                   WidthRequest="245"/>
+
+            <Button Text="+ add"
+                    Clicked="btAddNewTask_Clicked"/>
+
+            <Button Text="clear"
+                    Clicked="btClearAll_Clicked"/>
+        </HorizontalStackLayout>
+
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout x:Name="TaskListStack"
+                                 Spacing="10"/>
+        </ScrollView>
+
+        <Label x:Name="lbCounter"
+               Grid.Row="3"
+               Text="0 of 0 completed tasks!"
+               HorizontalOptions="Start"
+               FontAttributes="Italic"/>
+    </Grid>
+</ContentPage>
